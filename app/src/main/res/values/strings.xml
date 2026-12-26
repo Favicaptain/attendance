@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Attendance</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_register">Register</string>
+    <string name="nav_students">Students</string>
+    <string name="nav_holidays">Holidays</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_profile">Profile</string>
+</resources>

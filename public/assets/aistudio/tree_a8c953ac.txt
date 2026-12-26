@@ -1,0 +1,72 @@
+assets/
+|-- app.js
+|   Main application controller: initializes the database, manages setup/profile configuration, dashboard
+|   statistics and charts, navigation, lazy loading, session selection, and app startup.
+|
+|-- chart.js
+|   Bundled Chart.js v4.5.1 library used to render the dashboard and report attendance charts.
+|
+|-- db.js
+|   IndexedDB data layer: creates stores, reads/writes/deletes records, migrates localStorage data,
+|   and clears or cleans the students, attendance, holiday, and settings data.
+|
+|-- holidays.css
+|   Styles for the holidays page, including holiday cards, upcoming/past tabs, modals, buttons,
+|   empty states, and holiday-specific form controls.
+|
+|-- holidays.js
+|   Implements holiday management: lists upcoming/past holidays and provides add, edit, and delete
+|   operations with attendance-conflict checks.
+|
+|-- index.html
+|   Main application page and UI shell. Defines the setup modal, dashboard, content containers,
+|   bottom navigation container, stylesheet/script loading, and all view regions.
+|
+|-- modal-history.js
+|   Integrates browser/system Back behavior with open modal dialogs and application tabs.
+|
+|-- partials.js
+|   Builds and injects the reusable bottom navigation component and installs navigation click handlers.
+|
+|-- profile.css
+|   Styles the profile/settings page, including profile summary cards, data management actions,
+|   configuration forms, danger-zone controls, and responsive layouts.
+|
+|-- profile.js
+|   Renders settings and profile screens, updates class configuration, creates/restores JSON backups,
+|   and provides the confirmed flow for clearing all application data.
+|
+|-- register.css
+|   Styles the attendance register page: date/session controls, student rows, status buttons,
+|   bulk actions, search UI, modals, and register navigation.
+|
+|-- register.js
+|   Implements daily morning/afternoon attendance entry, date/session selection, draft handling,
+|   student filtering, bulk present/absent actions, validation, and saving attendance records.
+|
+|-- reports.css
+|   Styles daily, weekly, and termly reports, report controls, tables, charts, summaries,
+|   export/share actions, and report-related modals.
+|
+|-- reports.js
+|   Calculates and renders term, week, and daily attendance reports; supports sorting, date ranges,
+|   chart display, CSV/print/share/export actions, and attendance CSV import.
+|
+|-- students.css
+|   Styles the student directory, student cards, avatars, filters, search, selection controls,
+|   detail/import/edit modals, bulk actions, and student status badges.
+|
+|-- students.js
+|   Manages the student directory and records: ranking, filtering, sorting, add/edit/archive/delete,
+|   bulk operations, CSV import/export, student details, and join-date attendance backfills.
+|
+|-- styles.css
+|   Global visual system and shared components: theme variables, layout, cards, buttons, header,
+|   dashboard, navigation, dialogs, loading skeletons, toasts, and common responsive behavior.
+|
+|-- utils.js
+|   Shared helpers for HTML escaping, notifications, dialogs, loading states, validation, local dates,
+|   names/gender sorting, file download/share/printing, and Android/Web bridge integration.
+|
+`-- tree.txt
+    This file: a file-by-file inventory of the assets directory with a short description of each file.

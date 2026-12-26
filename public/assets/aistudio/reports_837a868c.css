@@ -1,0 +1,607 @@
+/* Reports Page Styles */
+
+.reports-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0 24px;
+  min-width: 0;
+}
+
+.reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 20px 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.reports-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-dark);
+}
+
+.reports-subtitle {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.reports-view-toggle {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-main);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.view-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-btn.active {
+  background: var(--card-bg);
+  color: var(--text-dark);
+  box-shadow: var(--shadow-card);
+}
+
+.view-btn:hover:not(.active) {
+  color: var(--text-dark);
+}
+
+/* Export Buttons */
+.btn-secondary {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-main);
+}
+
+/* Report Summary Grid */
+.report-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.attendance-total-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.attendance-total-note {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: -4px 0 10px;
+}
+
+.attendance-grand-total {
+  grid-column: 1 / -1;
+  border: 1px solid var(--border-subtle);
+}
+
+.report-summary-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.summary-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.summary-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Report Sections */
+.report-section {
+  margin-top: 20px;
+}
+
+.report-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.report-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-row .stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stat-row .stat-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* Ranking (termly, weekly) */
+.ranking-header {
+  display: grid;
+  grid-template-columns: 40px 1fr 80px;
+  padding: 10px 14px;
+  background: var(--bg-main);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ranking-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 80px;
+  padding: 10px 14px;
+  font-size: 13px;
+  align-items: center;
+}
+
+.ranking-row.even {
+  background: var(--bg-main);
+}
+
+.rank-number {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.rank-name {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.rank-rate {
+  font-weight: 700;
+  text-align: right;
+}
+
+.rank-present {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Termly report: extra "Sessions Present" column */
+.termly-report .ranking-header,
+.termly-report .ranking-row {
+  grid-template-columns: 40px 1fr 110px 80px;
+}
+.termly-report .ranking-header > span:nth-child(3),
+.termly-report .rank-present-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.termly-report .rank-present-count {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+/* Week Selector */
+.week-selector {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.week-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.week-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.week-btn:hover:not(.active) {
+  background: var(--bg-main);
+}
+
+/* Date Range Selector */
+.date-range-selector {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.date-range-selector label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.date-range-selector input {
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  background: #fff;
+  color: var(--text-dark);
+}
+
+.date-range-selector input:focus {
+  border-color: var(--primary);
+}
+
+/* Sort Dropdown */
+.sort-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-selector label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sort-selector select {
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 13px;
+  outline: none;
+  background: #fff;
+  color: var(--text-dark);
+}
+
+.sort-selector select:focus {
+  border-color: var(--primary);
+}
+
+/* Overall Day Percentage Card */
+.day-rate-card {
+  margin-top: 16px;
+  text-align: center;
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.day-rate-card .rate-label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.day-rate-card .rate-value {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+/* Chart Container */
+.chart-container {
+  margin-bottom: 20px;
+}
+
+/* Weekly Student Performance Table */
+.weekly-student-table .ranking-header {
+  grid-template-columns: 40px 1fr 80px 80px;
+}
+
+.weekly-student-table .ranking-row {
+  grid-template-columns: 40px 1fr 80px 80px;
+}
+
+/* Weekly Daily Breakdown Table (per-student, per-day AM/PM) */
+.weekly-daily-table .ranking-header,
+.weekly-daily-table .ranking-row {
+  grid-template-columns: minmax(150px, 1fr) repeat(5, 74px) 70px 70px;
+  min-width: 730px;
+}
+
+.weekly-daily-card { overflow-x: auto; }
+
+.weekly-daily-table .ranking-header > span,
+.weekly-daily-table .ranking-row > span {
+  padding: 0 4px;
+}
+
+.weekly-daily-table .rank-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weekly-daily-table .day-header,
+.weekly-daily-table .col-present,
+.weekly-daily-table .col-rate {
+  text-align: center;
+}
+
+.day-cell {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  align-items: center;
+}
+
+.session-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--bg-main);
+  color: var(--text-muted);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.session-mini.present {
+  background: var(--present-soft, #E8F9ED);
+  color: var(--present, #34C759);
+}
+
+.session-mini.absent {
+  background: var(--absent-soft, #FFEBEA);
+  color: var(--absent, #FF3B30);
+}
+
+.session-mini.holiday {
+  background: var(--bg-main);
+  color: var(--text-muted);
+}
+
+/* Legend below the daily breakdown table */
+.daily-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 4px 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  align-items: center;
+}
+
+.daily-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.daily-legend .session-mini {
+  width: 18px;
+  height: 18px;
+  font-size: 9px;
+}
+
+.daily-legend .legend-note {
+  margin-left: auto;
+  font-style: italic;
+}
+
+/* Daily Student List Table */
+.daily-student-list .ranking-header {
+  grid-template-columns: 1fr 100px 100px 80px;
+}
+
+.daily-student-list .ranking-row {
+  grid-template-columns: 1fr 100px 100px 80px;
+}
+
+.daily-student-list .report-card { overflow-x: auto; }
+
+.daily-student-list .rank-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Day Summary Table */
+.day-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.day-summary-table th,
+.day-summary-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.day-summary-table th {
+  background: var(--bg-main);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.day-summary-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.week-total-row {
+  background: var(--bg-main);
+  font-weight: 700;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-state svg {
+  color: var(--border-subtle);
+  margin-bottom: 16px;
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.empty-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .reports-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ranking-header,
+  .ranking-row {
+    grid-template-columns: 30px 1fr 70px;
+    font-size: 12px;
+  }
+
+  .termly-report .ranking-header,
+  .termly-report .ranking-row {
+    grid-template-columns: 26px 1fr 68px 54px;
+    font-size: 11.5px;
+  }
+  .termly-report .ranking-header > span:nth-child(3) {
+    font-size: 10px;
+  }
+
+  .weekly-student-table .ranking-header,
+  .weekly-student-table .ranking-row {
+    grid-template-columns: 30px 1fr 60px 60px;
+  }
+
+  .daily-student-list .ranking-header,
+  .daily-student-list .ranking-row {
+    grid-template-columns: minmax(120px, 1fr) 56px 56px 56px;
+    min-width: 330px;
+  }
+
+  .date-range-selector {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sort-selector {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .day-summary-table th,
+  .day-summary-table td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .weekly-daily-table {
+    min-width: 730px;
+  }
+
+  .report-summary-card { padding: 12px 8px; }
+  .summary-value { font-size: 20px; overflow-wrap: anywhere; }
+  .attendance-total-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 700px) {
+  .report-summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .attendance-total-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .attendance-grand-total { grid-column: auto; }
+}
+
+.gender-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px 6px 4px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 8px;
+}
+
+.gender-group-header .gender-group-count {
+  background: var(--bg-main);
+  color: var(--text-dark);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+
+.report-action-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.report-action-bar button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.report-action-bar button:hover { background: var(--bg-main); }

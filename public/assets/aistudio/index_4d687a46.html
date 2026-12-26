@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Attendance Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="register.css">
+  <link rel="stylesheet" href="students.css">
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="holidays.css">
+  <link rel="stylesheet" href="reports.css">
+   <script src="chart.js"></script>
+</head>
+<body>
+
+  <!-- SETUP MODAL -->
+  <div id="setupModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Initial Setup</h2>
+        <p>Configure your class & term settings to get started.</p>
+      </div>
+      <form id="setupForm">
+        <div class="form-group">
+          <label for="schoolName">School Name</label>
+          <input type="text" id="schoolName" required placeholder="e.g. Oje Grammar School">
+        </div>
+        <div class="form-group">
+          <label for="teacherName">Teacher Name</label>
+          <input type="text" id="teacherName" required placeholder="e.g. Mr. Folorunsho">
+        </div>
+        <div class="form-group">
+          <label for="className">Class</label>
+          <input type="text" id="className" required placeholder="e.g. SS 2A Science">
+        </div>
+        <div class="form-group">
+          <label for="firstMonday">Date of First Monday</label>
+          <input type="date" id="firstMonday" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="termSelect">Term</label>
+            <select id="termSelect" required>
+              <option value="First Term">First Term</option>
+              <option value="Second Term">Second Term</option>
+              <option value="Third Term">Third Term</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="numWeeks">Number of Weeks (10-15)</label>
+            <input type="number" id="numWeeks" min="10" max="15" required placeholder="12">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top: 12px; background: var(--primary); color: white;">Save & Get Started</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <main class="app-canvas">
+    <div class="app-content">
+
+      <!-- HEADER -->
+      <header class="header">
+        <div class="school-info">
+          <span class="school-subtitle" id="displaySchoolName">---</span>
+          <h1 id="displayClassName">---</h1>
+          <p id="displayTermInfo">---</p>
+        </div>
+        <div class="profile-avatar" id="displayAvatar">--</div>
+      </header>
+
+      <!-- DASHBOARD VIEW -->
+      <section id="view-dashboard" class="app-view active">
+        <div class="section-title dashboard-section-heading">Today's Register</div>
+        <div class="alert-cards-container">
+          <div class="alert-card morning">
+            <div class="alert-header">
+              <div class="alert-icon">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z"/></svg>
+              </div>
+              <div class="alert-title-wrap">
+                <span class="badge-tag">Morning Session</span>
+                <div class="alert-title" id="morningStatusText">Register Pending</div>
+              </div>
+            </div>
+            <p class="alert-desc" id="morningDesc">Take attendance for today's morning session.</p>
+            <button id="morningRegisterBtn" class="btn-primary" onclick="openRegisterWithSession('AM')" type="button" style="background:rgba(255,255,255,0.25);color:white;">Take Morning Register</button>
+          </div>
+
+          <div class="alert-card afternoon">
+            <div class="alert-header">
+              <div class="alert-icon">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.22 19.58 10.57 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+              </div>
+              <div class="alert-title-wrap">
+                <span class="badge-tag">Afternoon Session</span>
+                <div class="alert-title" id="afternoonStatusText">Register Pending</div>
+              </div>
+            </div>
+            <p class="alert-desc" id="afternoonDesc">Take attendance for today's afternoon session.</p>
+            <button id="afternoonRegisterBtn" class="btn-primary" onclick="openRegisterWithSession('PM')" type="button" style="background:rgba(255,255,255,0.25);color:white;">Take Afternoon Register</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="grid-main">
+            <div class="section-title">Term at a Glance</div>
+            <div class="stats-grid">
+              <div class="stat-card"><div class="stat-card-value" id="dashTermAvg">0.0%</div><div class="stat-card-label">Term average</div></div>
+              <div class="stat-card"><div class="stat-card-value" id="dashDaysMarked">0</div><div class="stat-card-label">Sessions Marked</div></div>
+              <div class="stat-card"><div class="stat-card-value" id="dashDefaulters">0</div><div class="stat-card-label">Below 60%</div></div>
+              <div class="stat-card"><div class="stat-card-value" id="dashPerfect">0</div><div class="stat-card-label">100% Attendance</div></div>
+            </div>
+
+            <div class="section-title">Attendance Trend</div>
+            <div class="card" style="padding:16px;">
+              <canvas id="dashboardChart" height="120"></canvas>
+            </div>
+          </div>
+
+          <div class="grid-side">
+            <div class="card">
+              <div class="card-header"><div class="section-title" style="margin-bottom:8px;">Needs attention (&lt;60%)</div></div>
+              <div class="attention-list" id="dashAttentionList"><p class="empty-msg">No students need attention.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REGISTER VIEW -->
+      <section id="view-register" class="app-view">
+        <div id="register-content" class="register-container"></div>
+      </section>
+
+      <!-- STUDENTS VIEW -->
+      <section id="view-students" class="app-view">
+        <div id="students-content" class="students-container"></div>
+      </section>
+
+      <!-- HOLIDAY VIEW -->
+      <section id="view-holiday" class="app-view">
+        <div id="holiday-content" class="holidays-container"></div>
+      </section>
+
+      <!-- REPORTS VIEW -->
+      <section id="view-reports" class="app-view">
+        <div id="reports-content" class="reports-container"></div>
+      </section>
+
+      <!-- PROFILE VIEW -->
+      <section id="view-profile" class="app-view">
+        <div id="profile-content" class="profile-container"></div>
+      </section>
+
+    </div>
+
+    <!-- NAVBAR CONTAINER -->
+    <div id="navbar-container"></div>
+  </main>
+
+  <!-- Load core scripts -->
+  <script src="utils.js"></script>
+  <script src="db.js"></script>
+  <script src="partials.js"></script>
+  <script src="app.js"></script>
+  <script src="modal-history.js"></script>
+  <!-- Page-specific scripts will be lazy-loaded by app.js -->
+</body>
+</html>

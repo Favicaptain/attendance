@@ -1,0 +1,311 @@
+/* Holidays Page Styles */
+
+.holidays-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 16px 120px 16px;
+}
+
+/* Header */
+.holidays-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 14px 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.holidays-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-dark);
+}
+
+.holidays-subtitle {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.btn-add-holiday {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-add-holiday:hover {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+/* Tabs */
+.holidays-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-main);
+  border-radius: 10px;
+  padding: 4px;
+  margin: 8px 0 16px 0;
+}
+
+.holiday-tab {
+  flex: 1;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.holiday-tab.active {
+  background: var(--card-bg);
+  color: var(--text-dark);
+  box-shadow: var(--shadow-card);
+}
+
+.holiday-tab:hover:not(.active) {
+  color: var(--text-dark);
+}
+
+/* Holiday List */
+.holidays-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.holiday-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: all 0.2s;
+}
+
+.holiday-card:hover {
+  border-color: var(--primary);
+}
+
+.holiday-info {
+  flex: 1;
+}
+
+.holiday-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-dark);
+}
+
+.holiday-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.holiday-date {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.holiday-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.holiday-badge.upcoming {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.holiday-badge.past {
+  background: var(--bg-main);
+  color: var(--text-muted);
+}
+
+/* Holiday Actions */
+.holiday-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.holiday-btn-edit,
+.holiday-btn-delete {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.holiday-btn-edit:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.holiday-btn-delete:hover {
+  background: var(--absent-soft);
+  color: var(--absent);
+}
+
+/* Empty State */
+.empty-state-holidays {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state-holidays svg {
+  color: var(--border-subtle);
+  margin-bottom: 16px;
+}
+
+.empty-state-holidays .empty-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.empty-state-holidays .empty-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Modal */
+#holidayModal .modal-content {
+  max-width: 440px;
+}
+
+#holidayModal .form-group {
+  margin-bottom: 14px;
+}
+
+#holidayModal .form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+#holidayModal .form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  color: var(--text-dark);
+}
+
+#holidayModal .form-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* Delete Confirmation Modal */
+#deleteConfirmModal .modal-content {
+  max-width: 400px;
+}
+
+#deleteConfirmModal .modal-header {
+  border-bottom-color: var(--absent);
+}
+
+#deleteConfirmModal .btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: var(--absent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#deleteConfirmModal .btn-danger:hover {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+#deleteConfirmModal .btn-secondary {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: var(--bg-main);
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#deleteConfirmModal .btn-secondary:hover {
+  background: var(--border-subtle);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .holidays-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .btn-add-holiday {
+    justify-content: center;
+  }
+  
+  .holiday-card {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .holiday-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .holidays-title {
+    font-size: 20px;
+  }
+  
+  .holiday-tab {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}

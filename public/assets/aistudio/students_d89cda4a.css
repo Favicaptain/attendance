@@ -1,0 +1,817 @@
+/* Students Page Styles */
+
+/* Header */
+.students-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 14px 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.students-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-dark);
+}
+
+.students-subtitle {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.btn-import,
+.btn-add-student {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-import {
+  background: var(--bg-main);
+  color: var(--text-dark);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-import:hover {
+  background: var(--border-subtle);
+}
+
+.btn-add-student {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-add-student:hover {
+  opacity: 0.9;
+}
+
+/* Search */
+.students-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  margin: 12px 0 6px 0;
+}
+
+.students-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+  color: var(--text-dark);
+}
+
+.students-search input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Filters */
+.students-filters {
+  display: flex;
+  gap: 8px;
+  padding: 12px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.students-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.filter-chip.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.filter-chip:hover:not(.active) {
+  background: var(--bg-main);
+}
+
+/* Student List */
+.students-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Reserve space so the bulk toolbar does not cover the last card. */
+  padding-bottom: 100px;
+}
+
+.student-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--shadow-card);
+}
+
+.student-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.student-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.student-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.student-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text-dark);
+}
+
+.pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pill.at-risk {
+  background: var(--absent-soft);
+  color: var(--absent);
+}
+
+.pill.perfect {
+  background: var(--present-soft);
+  color: var(--present);
+}
+
+.student-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  margin-bottom: 8px;
+}
+
+.progress-container {
+  height: 7px;
+  border-radius: 7px;
+  background: var(--bg-main);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 7px;
+  transition: width 0.3s ease;
+}
+
+.student-rate {
+  font-weight: 800;
+  font-size: 16px;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+
+/* Empty State */
+.empty-state-students {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state-students svg {
+  color: var(--border-subtle);
+  margin-bottom: 16px;
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.empty-subtitle {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  border-radius: 20px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-soft);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-header h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+/* CSV Format Info */
+.csv-format-info {
+  background: var(--bg-main);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.csv-format-info h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.csv-format-info p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.csv-format-info code {
+  background: var(--card-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-dark);
+}
+
+.csv-example {
+  margin-top: 8px;
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.csv-example pre {
+  font-size: 11px;
+  color: var(--text-dark);
+  margin: 0;
+  font-family: monospace;
+}
+
+/* File Upload */
+.file-upload-area {
+  border: 2px dashed var(--border-subtle);
+  border-radius: 12px;
+  padding: 30px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.file-upload-area:hover,
+.file-upload-area.dragover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.file-upload-area svg {
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.file-upload-area p {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.file-upload-area .browse-link {
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.file-upload-area input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Preview */
+#importPreview {
+  margin-top: 16px;
+}
+
+#importPreview h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.preview-table-wrap {
+  max-height: 200px;
+  overflow-y: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+}
+
+.preview-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.preview-table-wrap th {
+  background: var(--bg-main);
+  color: var(--text-muted);
+  font-weight: 700;
+  padding: 8px 12px;
+  text-align: left;
+  position: sticky;
+  top: 0;
+}
+
+.preview-table-wrap td {
+  padding: 6px 12px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-dark);
+}
+
+/* Import Actions */
+.import-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+.btn-secondary,
+.btn-primary {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary {
+  background: var(--bg-main);
+  color: var(--text-dark);
+}
+
+.btn-secondary:hover {
+  background: var(--border-subtle);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* Form in Add Student */
+#addStudentForm .form-group {
+  margin-bottom: 12px;
+}
+
+#addStudentForm .form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+#addStudentForm .form-group input,
+#addStudentForm .form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  color: var(--text-dark);
+}
+
+#addStudentForm .form-row {
+  display: flex;
+  gap: 10px;
+}
+
+#addStudentForm .form-row .form-group {
+  flex: 1;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .students-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .students-header > div:last-child {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-import,
+  .btn-add-student {
+    flex: 1;
+    justify-content: center;
+    font-size: 11.5px;
+    padding: 8px 12px;
+  }
+
+  .students-title {
+    font-size: 20px;
+  }
+
+  .modal-content {
+    max-width: 100%;
+    margin: 10px;
+  }
+
+  .filter-chip {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+}
+
+/* Student Detail Modal */
+.detail-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 24px;
+  margin: 0 auto 16px auto;
+}
+
+.detail-field {
+  margin-bottom: 12px;
+}
+
+.detail-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.detail-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  padding: 6px 0;
+}
+
+.detail-stats {
+  background: var(--bg-main);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 12px 0 16px 0;
+}
+
+.detail-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 8px;
+}
+
+.detail-stat .stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.detail-stat .stat-value {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.detail-stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.detail-stat-item {
+  text-align: center;
+}
+
+.detail-stat-item .stat-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.detail-stat-item .stat-value {
+  font-size: 16px;
+  font-weight: 800;
+  display: block;
+  margin-top: 2px;
+}
+
+.detail-total {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.detail-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.detail-actions button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.detail-actions .btn-secondary {
+  background: var(--bg-main);
+  color: var(--text-dark);
+}
+
+.detail-actions .btn-secondary:hover {
+  background: var(--border-subtle);
+}
+
+.detail-actions .btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.detail-actions .btn-primary:hover {
+  opacity: 0.9;
+}
+
+.detail-actions .btn-danger {
+  background: var(--absent-soft);
+  color: var(--absent);
+}
+
+.detail-actions .btn-danger:hover {
+  background: var(--absent);
+  color: #fff;
+}
+
+/* Archived student pill */
+.pill.archived {
+  background: var(--bg-main);
+  color: var(--text-muted);
+  border: 1px dashed var(--border-subtle);
+}
+
+/* Archived card look */
+.student-card.archived {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.student-card.archived:hover {
+  opacity: 1;
+}
+
+/* Restore button variant */
+.btn-primary.success {
+  background: var(--success, #34C759);
+  color: #fff;
+}
+
+/* Selection checkbox */
+.student-card { position: relative; }
+.student-card.selected { border-color: var(--primary); background: var(--primary-light); }
+
+.student-select {
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.student-select input { display: none; }
+.student-select .checkmark {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--card-bg);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.student-select input:checked + .checkmark {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.student-select input:checked + .checkmark::after {
+  content: '✓';
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.student-card-body {
+  display: flex; align-items: center; gap: 12px;
+  flex: 1;
+  cursor: pointer;
+}
+
+/* Bulk toolbar */
+.bulk-toolbar {
+  position: fixed;
+  bottom: 64px;
+  left: 0; right: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: none;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border-subtle);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 10px 12px;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.12);
+  z-index: 150;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.bulk-toolbar.visible { display: flex; }
+
+.bulk-toolbar .bulk-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-right: auto;
+  padding: 6px 12px;
+  background: var(--primary-light);
+  border-radius: 999px;
+}
+
+.bulk-toolbar button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+.bulk-toolbar button:hover { background: var(--bg-main); }
+.bulk-toolbar button.bulk-danger {
+  background: var(--absent-soft);
+  color: var(--absent);
+  border-color: transparent;
+}
+.bulk-toolbar button.bulk-danger:hover {
+  background: var(--absent);
+  color: #fff;
+}
+.bulk-toolbar button.bulk-cancel {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+}
+
+@media (max-width: 600px) {
+  .bulk-toolbar {
+    bottom: 56px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .bulk-toolbar button {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  .bulk-toolbar .bulk-count {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+}
+
+@media (min-width: 768px) {
+  .bulk-toolbar {
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 48px);
+    max-width: 1050px;
+  }
+}
